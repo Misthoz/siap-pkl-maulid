@@ -12,34 +12,45 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
     protected static ?string $password;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
             'name' => fake()->name(),
+            'username' => null,
             'email' => fake()->unique()->safeEmail(),
+            'google_id' => 'google-'.Str::uuid(),
+            'avatar' => null,
             'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
+            'password' => null,
+            'role' => User::ROLE_PESERTA,
+            'is_active' => true,
             'remember_token' => Str::random(10),
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
+    public function adminInstansi(string $username = 'admin_test'): static
     {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
+        return $this->state(fn () => [
+            'username' => $username,
+            'email' => null,
+            'google_id' => null,
+            'password' => static::$password ??= Hash::make('Password123!'),
+            'role' => User::ROLE_ADMIN_INSTANSI,
+            'is_active' => true,
+        ]);
+    }
+
+    public function superAdmin(string $username = 'superadmin_test'): static
+    {
+        return $this->state(fn () => [
+            'username' => $username,
+            'email' => null,
+            'google_id' => null,
+            'password' => static::$password ??= Hash::make('Password123!'),
+            'role' => User::ROLE_SUPER_ADMIN,
+            'is_active' => true,
         ]);
     }
 }
