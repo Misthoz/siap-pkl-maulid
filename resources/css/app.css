@@ -2,8 +2,583 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-primary: #0043CE;
+    --color-primary-hover: #002D9C;
+    --color-primary-active: #001D6C;
+    --color-primary-tint: #EDF5FF;
+    --color-blue-60: #0043CE;
+    --color-navy-accent: #0078FF;
+    --color-navy-link: #78A9FF;
+    --color-info-surface: #F5FAFE;
+    --color-ink: #0F1A2E;
+    --color-ink-muted: #3D4B63;
+    --color-ink-subtle: #8892A6;
+    --color-canvas: #FFFFFF;
+    --color-surface-1: #F4F5F9;
+    --color-surface-2: #e0e0e0;
+    --color-layer-hover: #e8e8e8;
+    --color-hairline: #D9DEE8;
+    --color-hairline-strong: #0F1A2E;
+    --color-inverse-canvas: #08254F;
+    --color-inverse-surface-1: #12366B;
+    --color-inverse-ink: #FFFFFF;
+    --color-inverse-ink-muted: #C9D3E6;
+    --color-success: #24a148;
+    --color-success-text: #0E6027;
+    --color-success-bg: #DEFBE6;
+    --color-warning: #f1c21b;
+    --color-warning-text: #684E00;
+    --color-warning-bg: #FCF4D6;
+    --color-error: #A2191F;
+    --color-error-text: #A2191F;
+    --color-error-bg: #FFF1F1;
+    --color-error-hover: #7A1116;
+    --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
+    --font-heading: 'Space Grotesk', system-ui, sans-serif;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+    }
+
+    body {
+        overflow-x: clip;
+        background-color: var(--color-canvas);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.5;
+        letter-spacing: 0;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+
+    .surface-navy :focus-visible {
+        outline: 2px solid var(--color-navy-link);
+        outline-offset: 2px;
+    }
+
+    input,
+    select,
+    textarea,
+    button {
+        border-radius: 0;
+    }
+
+    input,
+    select,
+    textarea {
+        font: inherit;
+        font-size: max(1rem, 1em);
+    }
+
+    input[type='checkbox'],
+    input[type='radio'] {
+        accent-color: var(--color-primary);
+    }
+}
+
+/* Skala Tipografi DESIGN.md (Space Grotesk heading, IBM Plex Sans isi) */
+.type-display-md {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.17;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.type-headline {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+}
+
+.type-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3333;
+    letter-spacing: -0.01em;
+}
+
+.type-subhead {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+.type-body-lg {
+    font-family: var(--font-sans);
+    font-size: 1.125rem;
+    font-weight: 400;
+    line-height: 1.5556;
+    letter-spacing: 0;
+}
+
+.type-body {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    letter-spacing: 0;
+}
+
+.type-body-sm {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.4286;
+    letter-spacing: 0;
+}
+
+.type-body-emphasis {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4286;
+    letter-spacing: 0;
+}
+
+.type-caption {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.3333;
+    letter-spacing: 0;
+}
+
+/* Visually hidden helper for screen readers */
+.visually-hidden:where(:not(:focus-within, :active)) {
+    position: absolute !important;
+    clip-path: inset(50%) !important;
+    overflow: hidden !important;
+    width: 1px !important;
+    height: 1px !important;
+    margin: -1px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* Tombol (0px sudut, 48px default 16px/600, sm 40px 14px/600) */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0;
+    padding: 10px 16px;
+    min-height: 48px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        border-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        color 120ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.btn-sm {
+    padding: 8px 14px;
+    min-height: 40px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4286;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-canvas);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-primary:active {
+    background-color: var(--color-primary-active);
+}
+
+.surface-navy .btn-primary {
+    background-color: var(--color-canvas);
+    color: var(--color-inverse-canvas);
+}
+
+.surface-navy .btn-primary:hover {
+    background-color: var(--color-primary-tint);
+}
+
+.btn-secondary {
+    background-color: var(--color-ink);
+    color: var(--color-inverse-ink);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-inverse-surface-1);
+}
+
+.btn-tertiary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+.btn-tertiary:hover {
+    background-color: var(--color-primary-tint);
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+.btn-ghost:hover {
+    background-color: var(--color-primary-tint);
+}
+
+.btn-danger {
+    background-color: var(--color-error);
+    color: var(--color-canvas);
+}
+
+.btn-danger:hover {
+    background-color: var(--color-error-hover);
+}
+
+/* Kontrol Form (#F4F5F9, radius 0, garis bawah 1px #8892A6) */
+.field-input {
+    width: 100%;
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-ink-subtle);
+    background-color: var(--color-surface-1);
+    padding: 10px 16px;
+    min-height: 44px;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.5;
+    letter-spacing: 0;
+    transition: border-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9),
+        background-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.field-input:hover {
+    background-color: var(--color-layer-hover);
+}
+
+.field-input:focus {
+    border-bottom: 2px solid var(--color-primary);
+    background-color: var(--color-surface-1);
+}
+
+.field-input:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.field-input:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.field-input:disabled {
+    background-color: var(--color-surface-2);
+    color: var(--color-ink-subtle);
+    cursor: not-allowed;
+}
+
+:is(.field-input:user-invalid, .field-input.user-invalid-fallback, .field-input[aria-invalid="true"]) {
+    border-bottom: 2px solid var(--color-error);
+    background-color: var(--color-error-bg);
+}
+
+.field-error-msg {
+    display: none;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--color-error-text);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.4286;
+    letter-spacing: 0;
+    margin-top: 0.375rem;
+}
+
+:is(.field-input:user-invalid, .field-input.user-invalid-fallback, .field-input[aria-invalid="true"]) + .field-error-msg {
+    display: flex;
+}
+
+.field-input:user-valid {
+    border-bottom-color: var(--color-hairline-strong);
+}
+
+.field-check {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    border-radius: 0;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+@media (pointer: coarse) {
+    .btn,
+    .field-input {
+        min-height: 48px;
+    }
+
+    .btn-sm {
+        min-height: 44px;
+    }
+}
+
+/* Modal Dialog (sudut 0px, bayangan tipis, backdrop navy 50%) */
+dialog:modal {
+    overscroll-behavior: contain;
+    margin: auto;
+    border: 1px solid var(--color-hairline);
+    border-radius: 0;
+    padding: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    box-shadow: 0 2px 6px rgb(8 37 79 / 0.16);
+    max-width: min(32rem, calc(100dvw - 2rem));
+}
+
+dialog::backdrop {
+    background-color: rgb(8 37 79 / 0.5);
+    overflow: hidden;
+    overscroll-behavior: contain;
+}
+
+/* Navigasi situs responsif (satu pohon <nav>, header 64px / 4rem, radius 0px) */
+.site-header.is-measuring *,
+.site-header.is-measuring *::before,
+.site-header.is-measuring *::after {
+    transition: none !important;
+}
+
+.site-header .header-inner > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.site-header .site-menu {
+    position: fixed;
+    inset: auto;
+    inset-block-start: 4rem;
+    inset-inline-end: 0;
+    inline-size: min(85dvw, 20rem);
+    max-inline-size: calc(100dvw - 1rem);
+    max-block-size: calc(100dvh - 5rem);
+    overflow: auto;
+    border-radius: 0;
+    border: 1px solid var(--color-hairline);
+    background-color: var(--color-canvas);
+    box-shadow: 0 2px 6px rgb(8 37 79 / 0.12);
+    padding: 0.5rem;
+}
+
+.site-header .site-menu:is(:popover-open, .\:popover-open) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.site-header.is-wide .menu-button {
+    display: none;
+}
+
+.site-header.is-wide .site-menu {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.25rem;
+    inline-size: auto;
+    max-inline-size: none;
+    max-block-size: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+    display: none;
+}
+
+@supports not selector(:popover-open) {
+    [popover]:not(.\:popover-open) {
+        display: none;
+    }
+}
+
+/* Data Table (radius 0px, header #F4F5F9, garis 1px #D9DEE8, tanpa zebra) */
+.table-wrapper {
+    overflow-x: auto;
+    max-inline-size: 100%;
+    container-type: inline-size;
+    border: 1px solid var(--color-hairline);
+    border-radius: 0;
+    background-color: var(--color-canvas);
+}
+
+.carbon-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.4286;
+    letter-spacing: 0;
+}
+
+.carbon-table caption {
+    caption-side: top;
+    text-align: left;
+    padding: 12px 16px;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    color: var(--color-ink);
+    background-color: var(--color-canvas);
+    border-bottom: 1px solid var(--color-hairline);
+}
+
+.carbon-table thead th {
+    background-color: var(--color-surface-1);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.4286;
+    letter-spacing: 0;
+    height: 48px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-hairline);
+    white-space: nowrap;
+}
+
+.carbon-table tbody th,
+.carbon-table tbody td {
+    height: 48px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-hairline);
+    vertical-align: middle;
+}
+
+.carbon-table tbody tr:last-child th,
+.carbon-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.carbon-table tbody tr {
+    transition: background-color 120ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+
+.carbon-table tbody tr:hover th,
+.carbon-table tbody tr:hover td {
+    background-color: var(--color-surface-1);
+}
+
+.carbon-table .num-col {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.carbon-table .action-col {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Tabel bertumpuk di HP untuk tabel <= 4 kolom di portal peserta */
+@container (width < 640px) {
+    table.carbon-table[data-responsive-stack],
+    table.carbon-table[data-responsive-stack] thead,
+    table.carbon-table[data-responsive-stack] tbody,
+    table.carbon-table[data-responsive-stack] tr,
+    table.carbon-table[data-responsive-stack] th,
+    table.carbon-table[data-responsive-stack] td {
+        display: block;
+        height: auto;
+    }
+
+    table.carbon-table[data-responsive-stack] thead {
+        display: none;
+    }
+
+    table.carbon-table[data-responsive-stack] tbody tr {
+        border-bottom: 2px solid var(--color-hairline);
+        padding: 0.5rem 0;
+    }
+
+    table.carbon-table[data-responsive-stack] tbody th,
+    table.carbon-table[data-responsive-stack] tbody td {
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid var(--color-hairline);
+        text-align: left;
+    }
+
+    table.carbon-table[data-responsive-stack] tbody td[data-label]::before {
+        content: attr(data-label) ": ";
+        display: inline-block;
+        font-weight: 600;
+        color: var(--color-ink-muted);
+        margin-inline-end: 0.375rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+
+    body {
+        background: #FFFFFF !important;
+        color: #0F1A2E !important;
+    }
+
+    .print-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
 }
