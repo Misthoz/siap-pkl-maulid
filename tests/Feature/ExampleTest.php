@@ -2,18 +2,22 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Database\Seeders\BidangSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * A basic test example.
-     */
-    public function test_the_application_returns_a_successful_response(): void
+    use RefreshDatabase;
+
+    public function test_landing_page_loads_successfully_with_bidangs(): void
     {
+        $this->seed(BidangSeeder::class);
+
         $response = $this->get('/');
 
         $response->assertStatus(200);
+        $response->assertSee('SIAP PKL');
+        $response->assertSee('Bidang Perumahan');
     }
 }

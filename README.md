@@ -1,58 +1,101 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# SIAP PKL — Dinas Perumahan dan Kawasan Permukiman Kota Samarinda
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**SIAP PKL** Sistem Informasi Administrasi dan Pendaftaran Praktik Kerja lapangan adalah aplikasi web untuk membantu siswa SMK dan Mahasiswa mendaftar PKL di **Dinas Perumahan dan Kawasan Permukiman (Disperkim) Kota Samarinda**, mulai dari memilih bidang, mengisi data dan tanggal PKL, isi berkas persyaratan, hingga proses verifikasi, penerimaan, pemindahan antarbidang, megelolal kuota, audit log, dan pelaporan.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Teknologi yang Digunakan
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Backend**: PHP 8.3+, Laravel 13 (`^13.17`), Laravel Socialite (`^5.33`)
+- **Frontend**: Blade Templates, Tailwind CSS v4, Vite 8, Vanilla JavaScript
+- **Database**: MySQL (`siap_pkl`)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Cara Instalasi dan Menjalankan Aplikasi
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+1. **Clone repository** dan masuk ke folder project:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+    ```bash
+    git clone <url-repository-anda>
+    cd siap-pkl-nama-panggilan
+    ```
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+2. **Install dependensi PHP dan JavaScript**:
 
-## Agentic Development
+    ```bash
+    composer install
+    npm install
+    ```
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+3. **Siapkan file environment (`.env`)**:
+
+    ```bash
+    cp .env.example .env
+    php artisan key:generate
+    ```
+
+    Sesuaikan konfigurasi database MySQL pada file `.env`:
+
+    ```env
+    DB_CONNECTION=mysql
+    DB_HOST=127.0.0.1
+    DB_PORT=3306
+    DB_DATABASE=siap_pkl
+    DB_USERNAME=root
+    DB_PASSWORD=
+    ```
+
+4. **Konfigurasi Google OAuth (Login Peserta PKL)**:
+   Buat OAuth 2.0 Client ID pada Google Cloud Console dengan Authorized Redirect URI:
+
+    ```text
+    http://localhost:8000/auth/google/callback
+    ```
+
+    Lalu isi pada file `.env`:
+
+    ```env
+    GOOGLE_CLIENT_ID=your-google-client-id
+    GOOGLE_CLIENT_SECRET=your-google-client-secret
+    GOOGLE_REDIRECT_URI="${APP_URL}/auth/google/callback"
+    ```
+
+5. **Buat database MySQL `siap_pkl`**, lalu jalankan migrasi & seeder awal:
+
+    ```bash
+    php artisan migrate --seed
+    ```
+
+6. **Build aset frontend**:
+
+    ```bash
+    npm run build
+    ```
+
+    _(Atau jalankan `npm run dev` selama pengembangan lokal)._
+
+7. **Jalankan server aplikasi**:
+    ```bash
+    php artisan serve
+    ```
+    Akses aplikasi di browser melalui `http://localhost:8000`.
+
+---
+
+## Akun Bawaan Seeder
+
+Seeder `AdminSeeder` menginisialisasi dua akun internal untuk login di **`/admin/login`**:
+
+| Peran          | Username        | Password       | Halaman Login  |
+| :------------- | :-------------- | :------------- | :------------- |
+| Super Admin    | `superadmin`    | `Password123!` | `/admin/login` |
+| Admin Instansi | `admininstansi` | `Password123!` | `/admin/login` |
+
+Sedangkan **Peserta PKL (Siswa SMK / Mahasiswa)** masuk melalui **`/login`** menggunakan tombol **Masuk dengan Akun Google**.
+
+## Melakukan test
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
