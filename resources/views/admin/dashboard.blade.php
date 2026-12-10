@@ -143,7 +143,14 @@
 
                 @foreach ($pendingPengajuans as $item)
                     <tr>
-                        <th scope="row" class="font-semibold text-ink tabular-nums">{{ $item->kode_pengajuan }}</th>
+                        <th scope="row" class="font-semibold text-ink tabular-nums">
+                            <div>{{ $item->kode_pengajuan }}</div>
+                            @if ($item->needsRevision())
+                                <div class="mt-1">
+                                    <x-status-badge type="pengajuan" value="perlu_revisi" />
+                                </div>
+                            @endif
+                        </th>
                         <td>
                             <div class="font-semibold text-ink">{{ $item->nama_ketua }}</div>
                             <div class="type-body-sm text-ink-muted">{{ $item->jenjang }}, {{ $item->asal_instansi }}</div>

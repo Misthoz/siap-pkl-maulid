@@ -5,6 +5,7 @@
         'pengajuan' => match ($value) {
             'diterima' => ['label' => 'Diterima', 'variant' => 'success'],
             'ditolak' => ['label' => 'Ditolak', 'variant' => 'error'],
+            'perlu_revisi' => ['label' => 'Perlu Revisi', 'variant' => 'error'],
             'dibatalkan' => ['label' => 'Dibatalkan', 'variant' => 'neutral'],
             default => ['label' => 'Menunggu Verifikasi', 'variant' => 'warning'],
         },

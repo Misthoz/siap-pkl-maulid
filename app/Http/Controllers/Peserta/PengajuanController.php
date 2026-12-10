@@ -38,6 +38,7 @@ class PengajuanController extends Controller
             'total' => $pengajuans->count(),
             'diterima' => $pengajuans->where('status', Pengajuan::STATUS_DITERIMA)->count(),
             'menunggu' => $pengajuans->where('status', Pengajuan::STATUS_MENUNGGU)->count(),
+            'perlu_revisi' => $pengajuans->filter(fn (Pengajuan $p) => $p->needsRevision())->count(),
             'ditolak' => $pengajuans->where('status', Pengajuan::STATUS_DITOLAK)->count(),
             'dibatalkan' => $pengajuans->where('status', Pengajuan::STATUS_DIBATALKAN)->count(),
         ];

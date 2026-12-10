@@ -39,6 +39,7 @@
                     <select id="status" name="status" class="field-input mt-1.5">
                         <option value="">Semua status</option>
                         <option value="menunggu" @selected($status === 'menunggu')>Menunggu Verifikasi</option>
+                        <option value="perlu_revisi" @selected($status === 'perlu_revisi')>Perlu Revisi</option>
                         <option value="diterima" @selected($status === 'diterima')>Diterima</option>
                         <option value="ditolak" @selected($status === 'ditolak')>Ditolak</option>
                         <option value="dibatalkan" @selected($status === 'dibatalkan')>Dibatalkan</option>
@@ -106,7 +107,14 @@
                     {{ $item->tanggal_mulai->locale('id')->translatedFormat('d F Y') }} &ndash; {{ $item->tanggal_selesai->locale('id')->translatedFormat('d F Y') }}
                 </td>
                 <td>
-                    <x-status-badge type="pengajuan" :value="$item->status" />
+                    <div class="space-y-1">
+                        <x-status-badge type="pengajuan" :value="$item->displayStatusKey()" />
+                        @if ($item->needsRevision())
+                            <div class="type-body-sm font-semibold text-error-text">
+                                {{ $item->berkasPerluRevisiCount() }} berkas perlu revisi
+                            </div>
+                        @endif
+                    </div>
                 </td>
                 <td class="action-col">
                     <x-button variant="tertiary" size="sm" :href="route('admin.pengajuan.show', $item)">

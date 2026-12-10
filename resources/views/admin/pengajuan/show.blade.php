@@ -20,7 +20,12 @@
 @section('content')
 <div class="space-y-6">
     <div class="flex flex-wrap items-center gap-3">
-        <x-status-badge type="pengajuan" :value="$pengajuan->status" />
+        <x-status-badge type="pengajuan" :value="$pengajuan->displayStatusKey()" />
+        @if ($pengajuan->needsRevision())
+            <span class="type-body-sm font-semibold text-error-text">
+                ({{ $pengajuan->berkasPerluRevisiCount() }} berkas perlu revisi peserta)
+            </span>
+        @endif
         @if ($pengajuan->isPeriodeSelesai())
             <x-badge variant="neutral" label="Periode selesai" />
         @endif

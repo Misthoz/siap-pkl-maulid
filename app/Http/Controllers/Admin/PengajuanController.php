@@ -38,7 +38,11 @@ class PengajuanController extends Controller
                         ->orWhere('nomor_induk', 'like', "%{$search}%");
                 });
             })
-            ->when(in_array($status, Pengajuan::STATUSES, true), fn ($q) => $q->where('status', $status))
+            ->when($status === BerkasPengajuan::STATUS_PERLU_REVISI, function ($q) {
+                $q->where('status', Pengajuan::STATUS_MENUNGGU)
+                    ->whereHas('berkasPengajuans', fn ($b) => $b->where('status_verifikasi', BerkasPengajuan::STATUS_PERLU_REVISI));
+            })
+            ->when($status !== BerkasPengajuan::STATUS_PERLU_REVISI && in_array($status, Pengajuan::STATUSES, true), fn ($q) => $q->where('status', $status))
             ->when($bidangId > 0, fn ($q) => $q->where('bidang_id', $bidangId))
             ->when(in_array($jenjang, [Pengajuan::JENJANG_SMK, Pengajuan::JENJANG_MAHASISWA], true), fn ($q) => $q->where('jenjang', $jenjang))
             ->latest()

@@ -149,6 +149,33 @@ class Pengajuan extends Model
             && $berkas->status_verifikasi !== BerkasPengajuan::STATUS_VALID;
     }
 
+    public function berkasPerluRevisiCount(): int
+    {
+        if ($this->relationLoaded('berkasPengajuans')) {
+            return $this->berkasPengajuans
+                ->where('status_verifikasi', BerkasPengajuan::STATUS_PERLU_REVISI)
+                ->count();
+        }
+
+        return $this->berkasPengajuans()
+            ->where('status_verifikasi', BerkasPengajuan::STATUS_PERLU_REVISI)
+            ->count();
+    }
+
+    public function needsRevision(): bool
+    {
+        return $this->isMenunggu() && $this->berkasPerluRevisiCount() > 0;
+    }
+
+    public function displayStatusKey(): string
+    {
+        if ($this->needsRevision()) {
+            return BerkasPengajuan::STATUS_PERLU_REVISI;
+        }
+
+        return (string) $this->status;
+    }
+
     public function durasiHari(): int
     {
         if (!$this->tanggal_mulai || !$this->tanggal_selesai) {

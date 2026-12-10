@@ -38,6 +38,14 @@
         </div>
     </div>
 
+    @if ($stats['perlu_revisi'] > 0)
+        <x-alert type="error" title="Ada pengajuan yang memerlukan revisi berkas">
+            <p>
+                Terdapat <strong class="font-semibold text-ink">{{ $stats['perlu_revisi'] }} pengajuan</strong> yang memiliki berkas berstatus <strong class="font-semibold text-ink">Perlu Revisi</strong>. Buka detail pengajuan di bawah untuk membaca catatan admin dan mengunggah ulang berkas yang diminta.
+            </p>
+        </x-alert>
+    @endif
+
     @if ($pengajuans->isEmpty())
         <div class="rounded-none border border-hairline bg-surface-1 p-8 space-y-3">
             <p class="type-subhead text-ink">Belum ada pengajuan</p>
@@ -91,7 +99,14 @@
                         @endif
                     </td>
                     <td data-label="Status">
-                        <x-status-badge type="pengajuan" :value="$item->status" />
+                        <div class="space-y-1">
+                            <x-status-badge type="pengajuan" :value="$item->displayStatusKey()" />
+                            @if ($item->needsRevision())
+                                <div class="type-body-sm font-semibold text-error-text">
+                                    {{ $item->berkasPerluRevisiCount() }} berkas perlu revisi
+                                </div>
+                            @endif
+                        </div>
                     </td>
                     <td class="action-col">
                         <x-button variant="tertiary" size="sm" :href="route('peserta.riwayat.show', $item)">

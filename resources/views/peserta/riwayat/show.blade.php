@@ -15,7 +15,7 @@
                 <h1 class="type-headline text-ink tabular-nums">
                     Pengajuan {{ $pengajuan->kode_pengajuan }}
                 </h1>
-                <x-status-badge type="pengajuan" :value="$pengajuan->status" />
+                <x-status-badge type="pengajuan" :value="$pengajuan->displayStatusKey()" />
                 @if ($pengajuan->isPeriodeSelesai())
                     <x-badge variant="neutral" label="Periode selesai" />
                 @endif
@@ -45,17 +45,23 @@
 
     {{-- Status Penerimaan & Catatan Admin --}}
     @php
-        $statusAlertType = match ($pengajuan->status) {
-            'diterima' => 'success',
-            'ditolak' => 'error',
-            'dibatalkan' => 'info',
+        $revisionCount = $pengajuan->berkasPerluRevisiCount();
+        $needsRevision = $pengajuan->needsRevision();
+
+        $statusAlertType = match (true) {
+            $needsRevision => 'error',
+            $pengajuan->status === 'diterima' => 'success',
+            $pengajuan->status === 'ditolak' => 'error',
+            $pengajuan->status === 'dibatalkan' => 'info',
             default => 'warning',
         };
     @endphp
     <div class="space-y-4">
         <x-alert :type="$statusAlertType" title="Status penerimaan saat ini">
             <p>
-                @if ($pengajuan->status === 'diterima')
+                @if ($needsRevision)
+                    Terdapat <strong class="font-semibold text-ink">{{ $revisionCount }} berkas</strong> yang berstatus <strong class="font-semibold text-ink">Perlu Revisi</strong>. Unggah ulang berkas terkait pada bagian berkas di bawah agar admin dapat melanjutkan pemeriksaan.
+                @elseif ($pengajuan->status === 'diterima')
                     Pengajuan Anda diterima di {{ $pengajuan->bidang?->nama }}. Periode PKL: {{ $pengajuan->tanggal_mulai->locale('id')->translatedFormat('d F Y') }} sampai {{ $pengajuan->tanggal_selesai->locale('id')->translatedFormat('d F Y') }}.
                 @elseif ($pengajuan->status === 'ditolak')
                     Pengajuan Anda belum dapat diterima. Lihat catatan admin di bawah.
