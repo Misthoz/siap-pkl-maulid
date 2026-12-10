@@ -12,6 +12,9 @@
 @section('page-subtitle', 'Perbarui profil, peran, status aktif, atau atur ulang password untuk akun '.$user->username.'.')
 
 @section('content')
+@php
+    $isSelf = $user->id === auth()->id();
+@endphp
 <div class="max-w-[640px]">
     <form action="{{ route('superadmin.akun.update', $user) }}" method="POST" class="space-y-6">
         @csrf
@@ -64,26 +67,42 @@
             </div>
         </div>
 
-        <div>
-            <div class="flex items-center justify-between gap-2">
-                <label for="password" class="block type-body-emphasis text-ink">
-                    Password baru <span class="font-normal text-ink-muted">(opsional)</span>
-                </label>
-                <button type="button" data-toggle-password="password" aria-pressed="false" aria-label="Tampilkan password baru" class="type-body-sm font-semibold text-primary hover:underline cursor-pointer">
-                    <span data-toggle-label>Lihat</span>
-                </button>
+        @if ($isSelf)
+            <div class="rounded-none border border-hairline bg-surface-1 p-4 space-y-3">
+                <div class="space-y-1">
+                    <p class="type-body-emphasis text-ink">Password akun Anda</p>
+                    <p class="type-body-sm text-ink-muted">
+                        Demi keamanan, perubahan password akun yang sedang Anda gunakan wajib memverifikasi password saat ini di halaman khusus.
+                    </p>
+                </div>
+                <div>
+                    <x-button variant="secondary" size="sm" :href="route('admin.password.edit')">
+                        Ubah password saya
+                    </x-button>
+                </div>
             </div>
-            <span class="mt-1 block type-body-sm text-ink-muted">Kosongkan jika Anda tidak ingin mengubah password.</span>
-            <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" class="field-input mt-1.5">
-        </div>
+        @else
+            <div>
+                <div class="flex items-center justify-between gap-2">
+                    <label for="password" class="block type-body-emphasis text-ink">
+                        Password baru <span class="font-normal text-ink-muted">(opsional)</span>
+                    </label>
+                    <button type="button" data-toggle-password="password" aria-pressed="false" aria-label="Tampilkan password baru" class="type-body-sm font-semibold text-primary hover:underline cursor-pointer">
+                        <span data-toggle-label>Lihat</span>
+                    </button>
+                </div>
+                <span class="mt-1 block type-body-sm text-ink-muted">Kosongkan jika Anda tidak ingin mengubah password.</span>
+                <input id="password" name="password" type="password" minlength="8" autocomplete="new-password" class="field-input mt-1.5">
+            </div>
 
-        <div>
-            <label for="password_confirmation" class="block type-body-emphasis text-ink">
-                Konfirmasi password baru <span class="font-normal text-ink-muted">(opsional)</span>
-            </label>
-            <span class="mt-1 block type-body-sm text-ink-muted">Isi hanya jika Anda mengubah password.</span>
-            <input id="password_confirmation" name="password_confirmation" type="password" minlength="8" autocomplete="new-password" class="field-input mt-1.5">
-        </div>
+            <div>
+                <label for="password_confirmation" class="block type-body-emphasis text-ink">
+                    Konfirmasi password baru <span class="font-normal text-ink-muted">(opsional)</span>
+                </label>
+                <span class="mt-1 block type-body-sm text-ink-muted">Isi hanya jika Anda mengubah password.</span>
+                <input id="password_confirmation" name="password_confirmation" type="password" minlength="8" autocomplete="new-password" class="field-input mt-1.5">
+            </div>
+        @endif
 
         <div class="flex items-center gap-3">
             <input id="is_active" name="is_active" type="checkbox" value="1" @checked(old('is_active', $user->is_active)) class="field-check">

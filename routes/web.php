@@ -67,7 +67,9 @@ Route::prefix('admin')
         Route::get('/', fn () => redirect()->route('admin.dashboard'));
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
         Route::get('/password', [AdminPasswordController::class, 'edit'])->name('admin.password.edit');
-        Route::put('/password', [AdminPasswordController::class, 'update'])->name('admin.password.update');
+        Route::put('/password', [AdminPasswordController::class, 'update'])
+            ->middleware('throttle:admin-password')
+            ->name('admin.password.update');
 
         Route::get('/pengajuan', [AdminPengajuanController::class, 'index'])->name('admin.pengajuan.index');
         Route::get('/pengajuan/{pengajuan}', [AdminPengajuanController::class, 'show'])->name('admin.pengajuan.show');

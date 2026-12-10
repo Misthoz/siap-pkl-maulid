@@ -111,6 +111,14 @@ class AdminAccountController extends Controller
     {
         abort_unless($user->isAdmin(), 404);
 
+        if ($user->id === Auth::id() && ($request->filled('password') || $request->filled('password_confirmation'))) {
+            return back()
+                ->withInput($request->except(['password', 'password_confirmation']))
+                ->withErrors([
+                    'password' => 'Untuk mengubah password akun Anda sendiri, gunakan halaman Ubah password.',
+                ]);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:150'],
             'username' => ['required', 'string', 'min:4', 'max:60', 'alpha_dash', Rule::unique('users', 'username')->ignore($user->id)],
